@@ -324,11 +324,15 @@ Keep published tags immutable.
 
 ### Unreleased
 
+No changes yet.
+
+### 0.2.1 - 2026-12-01
+
 - **[BUGFIX]** Update SDIO_RP2350 to `7946074d017b`, including receive-framing
   and DMA reinitialisation fixes. Upstream source attribution and MIT notices
   remain unchanged. The separate adapted card-command layer is not replaced
   by upstream's optional SdFat wrapper.
-- Candidate verification (2026-12-01): native protocol/write/failure and real
+- Verification: native protocol/write/failure and real
   FatFs suites, consumer native tests and shipping-profile firmware builds pass;
   GitHub CI, CodeQL and licence checks pass. User testing with fluxMEMORY on the
   updated module confirms playback, its timing test, USB read/write and card
