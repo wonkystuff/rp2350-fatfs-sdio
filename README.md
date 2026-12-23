@@ -326,6 +326,26 @@ Keep published tags immutable.
 
 No changes yet.
 
+### 0.2.2 - 2026-12-23
+
+- **[BUGFIX]** Update SDIO_RP2350 to `0a56fb0385d9` (upstream 1.4.0).
+  The compiled low-level driver clears stale write status at transfer start
+  and handles odd/zero checksum word counts safely. Existing MIT notices and
+  historical adapted-source attribution are unchanged.
+- Upstream's optional SdFat write buffering and callback/retry changes are not
+  compiled by this integration. The public API, 25 MHz operating policy,
+  synchronous raw writes and no-write-back-cache contract remain unchanged.
+- Verification: the four library protocol/write/failure and real FatFs suites
+  pass locally with AddressSanitizer/UndefinedBehaviorSanitizer; all six
+  dependency-updater tests pass. The candidate passed fluxMEMORY's 28 ordinary and 29 diagnostic
+  native test families and both shipping profiles' ordinary/timing builds.
+  Library PR CI, sanitizer, CodeQL and licence checks passed. The user reports
+  a successful candidate timing test. A handheld USB-storage test passed
+  baseline, write/rename/overwrite/delete exercises and two-pass readback after
+  safe eject/remount: all 97 expected files matched, with no mismatches,
+  unstable reads or read errors. This is not all-card/host, long-soak or
+  power-loss qualification; complete listening/reinsertion coverage is not inferred.
+
 ### 0.2.1 - 2026-12-01
 
 - **[BUGFIX]** Update SDIO_RP2350 to `7946074d017b`, including receive-framing
