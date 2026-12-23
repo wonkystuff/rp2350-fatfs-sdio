@@ -19,7 +19,7 @@ FetchContent_Declare(rp2350_fatfs_sdio_fatfs
 )
 FetchContent_Declare(rp2350_fatfs_sdio_driver
     GIT_REPOSITORY https://github.com/rabbitholecomputing/SDIO_RP2350.git
-    GIT_TAG 7946074d017be4809a2d2695e5414e737e38f1b6
+    GIT_TAG 0a56fb0385d92b300a3f3855a5584eae8b4cf04e
 )
 FetchContent_MakeAvailable(rp2350_fatfs_sdio_fatfs rp2350_fatfs_sdio_driver)
 
